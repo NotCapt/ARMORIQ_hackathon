@@ -1,0 +1,12 @@
+google-genai
+alpaca-trade-api
+requests
+fastapi
+uvicorn
+pydantic
+streamlit
+python-dotenv
+cryptography
+yfinance
+pandas
+numpy
