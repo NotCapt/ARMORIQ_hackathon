@@ -24,76 +24,81 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# --- Custom CSS ---
+# --- Custom CSS + Top Nav ---
 st.markdown("""
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
     /* Global Styles */
     .stApp { background-color: #f8fafc; font-family: 'Inter', sans-serif;}
-    .block-container { padding-top: 2rem; padding-bottom: 2rem; max-width: 1400px; }
-    
-    /* Top Nav */
+    .block-container { padding-top: 80px; padding-bottom: 2rem; max-width: 1400px; }
+
+    /* Hide default Streamlit header to avoid duplication */
+    header[data-testid="stHeader"] { display: none !important; }
+
+    /* Fixed Top Nav */
     .top-nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 999;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding-bottom: 16px;
+        padding: 12px 32px;
+        background-color: #ffffff;
         border-bottom: 1px solid #e2e8f0;
-        margin-bottom: 32px;
-        margin-top: -50px;
+        box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        font-family: 'Inter', sans-serif;
     }
     .nav-brand {
-        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: 'Outfit', sans-serif;
         font-size: 20px;
         font-weight: 700;
         color: #0f172a;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-family: 'Outfit', sans-serif;
+        white-space: nowrap;
     }
     .brand-highlight { color: #0284c7; font-weight: 400; }
-    
+
     .nav-links {
-        flex: 2;
         display: flex;
-        justify-content: center;
-        gap: 32px;
+        gap: 28px;
         color: #475569;
         font-weight: 500;
-        font-size: 15px;
+        font-size: 14px;
     }
     .nav-links span { cursor: pointer; transition: color 0.2s; }
     .nav-links span:hover { color: #0284c7; }
     .nav-links .active { color: #0284c7; font-weight: 600; }
-    
-    .nav-actions { 
-        flex: 1; 
-        display: flex; 
-        justify-content: flex-end; 
-        align-items: center; 
-        gap: 16px; 
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
     }
     .deploy-btn {
         background-color: #38bdf8;
         color: white;
         border: none;
-        padding: 8px 20px;
+        padding: 7px 18px;
         border-radius: 20px;
         font-weight: 600;
-        font-size: 14px;
+        font-size: 13px;
         cursor: pointer;
         transition: opacity 0.2s;
     }
-    .deploy-btn:hover { opacity: 0.9; }
+    .deploy-btn:hover { opacity: 0.85; }
     .avatar-icon {
         background-color: #e2e8f0;
         color: #0f172a;
-        width: 36px; height: 36px;
+        width: 32px; height: 32px;
         border-radius: 50%;
         display: flex; align-items: center; justify-content: center;
-        font-size: 18px;
+        font-size: 16px;
         cursor: pointer;
         transition: background-color 0.2s;
     }
@@ -133,7 +138,7 @@ st.markdown("""
         font-size: 18px;
         border-bottom: 1px solid #cbd5e1;
     }
-    
+
     /* Success Banner */
     .success-banner {
         background-color: #dcfce7;
@@ -238,6 +243,7 @@ st.markdown("""
     [data-testid="stSidebar"] {
         background-color: #ffffff !important;
         border-right: 1px solid #e2e8f0;
+        margin-top: 56px;
     }
     .stTextInput input {
         border: 2px solid #93c5fd !important;
@@ -255,10 +261,9 @@ st.markdown("""
         box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3) !important;
     }
 </style>
-
 <div class="top-nav">
   <div class="nav-brand">
-    <span style="font-size: 26px;">🛡️</span> <!-- Replaced Claw icon with Shield directly -->
+    <span style="font-size: 22px;">🛡️</span>
     ClawShield <span class="brand-highlight">Finance</span>
   </div>
   <div class="nav-links">
